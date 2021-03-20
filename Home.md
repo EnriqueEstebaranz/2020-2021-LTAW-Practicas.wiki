@@ -13,3 +13,7 @@
 * Licencia: Para indicar las condiciones de uso del material incluido en la documentación. (Ej. yo en mis documentaciones utilizo la licencia libre CC-By-SA)  
 
 # CV
+
+# Mi equipo de trabajo
+
+# Licencia

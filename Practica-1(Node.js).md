@@ -176,10 +176,16 @@ En el caso de que se busque algún archivo que no existe, saltará esta captura 
 ![error notf](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/404error-p1.JPG?raw=true)  
 4. Por ultimo también he realizado la mejora recomendada de /ls  
 ![ls](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/ls1-p1.JPG?raw=true)
+Gracias a esta linea->fs.writeFileSync("ls.html", contenido);<- genero un archivo html que almacena la información de ls, he decidido dejarlo porque es una forma de demostrar que ls es una página dinámica, si una vez he hecho el primer ls como hemos visto en la captura anterior, refresco, entonces tendrá que detectarme el archivo que ha creado anteriormente y serán 1 archivo mas, adjunto captura.  
+![ls-2](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/ls2-p1.JPG?raw=true)  
+Como hemos dicho antes, efectivamente, ahora aparecen 20 archivos, ls.html es el archivo9.
 
+## Mejoras  
+Además de realizar todas las especificaciones de la práctica  he implementado alguna mejora.  
+* /ls mejora recomendada.
+* Multitud de funciones útiles para la tienda en la parte front-end y sus hojas de estilo.
 
-
-
+## Autor  
 * [Enrique Estebaranz Redondo](https://github.com/EnriqueEstebaranz)
 
 ## Licencia  

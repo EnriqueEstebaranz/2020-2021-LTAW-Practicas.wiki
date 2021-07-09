@@ -4,9 +4,10 @@
 # Índice
 * [Introducción ](##Introducción)
 * [Documentación técnica](##Documentación)
-
+  * [Front-end](###Front-end)
+  * [Back-end](###Servidor)
 * [Manual de usuario](##Manual)
-* [Mejoras](##Mejoras)
+* [Mejoras](c)
 
 ## Introducción
 
@@ -116,24 +117,35 @@ Dentro de de este evento tenemos otro evento que se encargar de reenviar a todos
 
 7. Por ultimo lanzamos el servidor.  
 
-
-
- 
-
-
-
-
-
-### Servidor Web
-
-
-
-
 ## Manual de usuario  
 
+1. Para el correcto funcionamiento del chat es necesario instalar los paquetes externos websocket, express, colors y socket.io. Utilizaremos NPM, que es un gestor de paquetes en línea de comandos, utilizando los siguientes comandos podremos descargarnos los 4 paquetes:
+    * npm i websocket
+    * npm i socket.io
+    * npm i express
+    * npm i colors
+2. Una vez hemos hecho el paso 1 nos dirigimos con la terminal al lugar donde tenemos los archivos del chat y ejecutamos la siguiente linea de comandos.
+    * node server.js
+3. Ya tenemos el servidor iniciado , si nos fijamos, la linea de comandos nos facilita el enlace para acceder al chat
+
+![imagen terminal](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/captura-terminal.JPG?raw=true)
+
+4. Podemos abrir las paginas que queramos y probar el funcionamiento del chat.
+
+Adjunto unas capturas en las que se enseña gran parte del funcionamiento del chat:
+![Captura1](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/captura1-p3.JPG?raw=true)
+  
+En el caso de que se vea demasiado pequeño te dejo por aquí el enlace donde se encuentra la imagen [enlace](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/captura1-p3.JPG?raw=true)
+Hemos abierto 4 chats, vemos como cada chat da la bienvenida al ususario de forma individual y advierte de la incorporación de un nuevo miembro. La siguiente captura será con cada chat con un comando "/" y con un nombre de usuario  (el que indique el cliente).  
+![captura2](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/Captura2-p3.JPG?raw=true)  
+Destacar que no se ve la barra donde el cliente escribe porque se encuentra mas abajo, debido al tamaño de cada página.  
+En esta segunda captura se ha realizado una breve conversación y cada usuario ha ejecutado un comando(enrique-/ususarios, fulanito-/date, pepe/help y Menganito-/list), también se ve como se identifica en todo momento al locutor.
 
 
-
+## Mejoras
+* Incorporación de un ruido que notifica la llegada del mensaje.
+* Identificador del usuario
+* Nuevo comando /usuarios que nos registra a todos los participantes que han hablado en el chat  
 
 ## Autores  
 * [Enrique Estebaranz Redondo](https://github.com/EnriqueEstebaranz)

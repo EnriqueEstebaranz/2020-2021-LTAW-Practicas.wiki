@@ -169,7 +169,15 @@ y en la terminal se nos facilitara el enlace (http://localhost:9000/)
 El botón de la izquierda del todo abre una especie de pestaña en el que aparecen las naves y puede seleccionarlas, luego tenemos el botón buscar, este botón no funciona, si el usuario le da saltara un error 501 indicando que no esta implementado, luego tenemos el botón home(nos lleva a la pagina principal) y refresh, refresca la pagina, en este caso nos dará igual el botón home porque ya estamos en ella.  
 Abajo de la barra que acabamos de comentar se encuentran las 6 naves que están a la venta, podemos clicar en ellas y nos llevará a una pagina del producto, también destacar la incorporación de texto frotante con una pequeña información de la nave que salta cuando pasamos el raton por encima del apartado información.  
 3. Esta es una de las 6 páginas de productos que tenemos, en este caso la captura es del producto 1.  
-![Captura productpage](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/productpage-p1.JPG?raw=true)
+![Captura productpage](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/productpage-p1.JPG?raw=true)  
+El funcionamiento de la página es el mismo que el de homepage, en este caso también he incorporado dos botones, uno de Añadir a la cesta, y otro de comprar ya, los cuales intentan imitar a la estructura de la tienda de amazon, al no estar implementado nos saltará esta pagina.  
+![error captura](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/error-p1.JPG?raw=true)  
+En el caso de que se busque algún archivo que no existe, saltará esta captura de error.  
+![error notf](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/404error-p1.JPG?raw=true)  
+4. Por ultimo también he realizado la mejora recomendada de /ls  
+![ls](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/ls1-p1.JPG?raw=true)
+
+
 
 
 * [Enrique Estebaranz Redondo](https://github.com/EnriqueEstebaranz)

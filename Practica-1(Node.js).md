@@ -80,7 +80,7 @@ Luego analizamos el recurso y construimos el objeto url, con la url de la solici
 
 Básicamente lo que hago es extraer la extensión del archivo mediante path.extname(file) y dependiendo de la extensión con nuestra constante contentTypesExtensions lo pasamos y le atribuimos su content-type, luego hemos hecho un if para intentar manejar los posibles errores que pueden suceder al intentar navegar el usuario por la tienda. 
    
-3.Con el modulo fs, usando readFile y una fucnión de retrollamada controlamos varías cosas: Controlamos si la pagina pedida es ls (mejora recomendada de la práctica) controlamos si el ususario ha querido acceder mediante algún botón de la tienda a una función aun no implementada o tambien podemos controlar si intenta acceder a una página que no se encuentra en los archivos, dependiendo de lo que suceda enviaremos el codigo de error o confirmación con su mensaje correspondiente. 
+4. Con el modulo fs, usando readFile y una fucnión de retrollamada controlamos varías cosas: Controlamos si la pagina pedida es ls (mejora recomendada de la práctica) controlamos si el ususario ha querido acceder mediante algún botón de la tienda a una función aun no implementada o tambien podemos controlar si intenta acceder a una página que no se encuentra en los archivos, dependiendo de lo que suceda enviaremos el codigo de error o confirmación con su mensaje correspondiente. 
 
 ```javascript  
  fs.readFile(file, function(err, data) {
@@ -146,4 +146,12 @@ Básicamente lo que hago es extraer la extensión del archivo mediante path.extn
     });
 ```
 
-4. También en el código que se ha dado arriba 
+5. También en el código que se ha dado arriba nos devuelve los recursoso solicitados y podemos ver la funcionalidad de content-type y con res.write escribiendo.
+
+6. Para ir finalizando activamos el servidor para que escuche en el puerto, en este caso el puerto es 9000 y mediante la consola le facilito al usuario el acceso a la pagina web mediante un link.
+```javascript
+console.log("Lectura asíncrona de un fichero");
+server.listen(PUERTO);
+console.log("Static file server running at\n  => http://localhost:" 
+            + PUERTO + "/\nCTRL + C to shutdown");
+```

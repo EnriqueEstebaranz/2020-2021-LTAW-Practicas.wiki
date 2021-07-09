@@ -2,13 +2,14 @@
 ![Encabezado](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/PortadaP1.JPG?raw=true)
 
 # Índice
-* Introducción [Introducción ](##Introducción)
+*  [Introducción ](##Introducción)
 * [Documentación técnica](##Documentación)
   * [Front-end](###Front-end)
-* Manual de usuario
-* Mejoras
+  * [Servidor Web](###Servidor)
+* [Manual de usuario](##Manual)
+* [Mejoras](##Mejoras)
 
-## Introducción 
+## Introducción
 
 Esta es nuestra primera práctica de la asignatura de **Laboratorios de Tecnologías Audiovisuales en la web**. El objetivo de está practica es hacer una página web  de una tienda básica, la cual tiene que estar compuesta por dos partes, **servidor web** y **front-end**.  
 * El servidor web se implementa con la utilización de node.js, utilizando módulos http y fs.  
@@ -155,3 +156,6 @@ server.listen(PUERTO);
 console.log("Static file server running at\n  => http://localhost:" 
             + PUERTO + "/\nCTRL + C to shutdown");
 ```
+
+
+## Manual de usuario  

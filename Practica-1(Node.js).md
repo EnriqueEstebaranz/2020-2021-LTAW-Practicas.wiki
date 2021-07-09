@@ -2,9 +2,9 @@
 ![Encabezado](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/PortadaP1.JPG?raw=true)
 
 # Índice
-* Introducción 
-* Documentación técnica
-  * Front
+* Introducción [Introducción ](##Introducción)
+* [Documentación técnica](##Documentación)
+  * [Front-end](###Front-end)
 * Manual de usuario
 * Mejoras
 

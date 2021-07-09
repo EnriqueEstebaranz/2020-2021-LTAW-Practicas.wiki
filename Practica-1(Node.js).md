@@ -159,3 +159,13 @@ console.log("Static file server running at\n  => http://localhost:"
 
 
 ## Manual de usuario  
+
+
+
+
+
+## Autores  
+* [Enrique Estebaranz Redondo](https://github.com/EnriqueEstebaranz)
+
+## Licencia  
+![Imagen](https://github.com/Obijuan/digital-electronics-with-open-FPGAs-tutorial/raw/master/wiki/portada/attribution-share-alike-creative-commons-license.png)

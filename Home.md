@@ -1,7 +1,18 @@
 # Welcome to the 2020-2021-LTAW-Practicas wiki!
 ![Encabezado](https://raw.githubusercontent.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/main/P0/Encabezado.png)
 
+
 # Índice
+* [Breve CV sobre mi](##Introducción)
+* [Documentación técnica](##Documentación)
+  * [Front-end](###Front-end)
+  * [Servidor Web](###Servidor)
+* [Manual de usuario](##Manual)
+* [Mejoras](##Mejoras)
+
+# CV  
+  Adjunto un enlace a un curriculum que realice utilizando los conocimientos aprendidos de CSAI  
+  [Curriculum](https://enriqueestebaranz.github.io/2019-2020-CSAAI-Practicas/P1/curriculum/cv.html)
 
 
 * Portada o cabecera general (para saber en qué lugar de la wiki estamos)  

@@ -18,8 +18,13 @@ La practica 3 se encuentra almacena en el [repositorio 3](https://github.com/Enr
 Dentro de la carpeta public se encuentra la parte que se centra sobre todo en el Front-end(hoja de estilo, html, js del cliente y el sonido que tiene el chat al recibir cualquier notificación), tiene un diseño simple, pero practico, (La estética de esta pagina se irá mejorando).  
 * Client.js:  
 Se encarga del correcto funcionamiento del cliente con el navegador y intercambia información con el servidor.
+1. Lo primero que hace es coger algunos elementos de html, los cuales irá modificando.
+2. Creo un websockets, es decir , establezco la conexión con el servidor.
+3. Enviamos mensajes en el display con innerHTML(), tambien al recibir mensajes escucharemos una notificación.
+4. Al apretar el botón enviamos el mensaje al servidor con socket.send(mensaje)  
+5. En el ultimo apartado obtenemos el nombre que el usuario decide ponerse, en el caso de que no se identifique su nombre por defecto será desconocido.
  
-
+### Back-end
 La parte del servidor, back-end, esta formada principalmente por server.js.
 Primero vamos a hablar un poco sobre la parte del server y explicar su función.  
 

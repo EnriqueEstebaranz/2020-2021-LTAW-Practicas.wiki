@@ -1,161 +1,127 @@
-# Práctica 1:Node.js
-![Encabezado](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/PortadaP1.JPG?raw=true)
+# Práctica 3:Websockets
+![Encabezado](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/portada_P3.JPG?raw=true)
 
 # Índice
-*  [Introducción ](##Introducción)
+* [Introducción ](##Introducción)
 * [Documentación técnica](##Documentación)
-  * [Front-end](###Front-end)
-  * [Servidor Web](###Servidor)
+
 * [Manual de usuario](##Manual)
 * [Mejoras](##Mejoras)
 
 ## Introducción
 
-Esta es nuestra primera práctica de la asignatura de **Laboratorios de Tecnologías Audiovisuales en la web**. El objetivo de está practica es hacer una página web  de una tienda básica, la cual tiene que estar compuesta por dos partes, **servidor web** y **front-end**.  
-* El servidor web se implementa con la utilización de node.js, utilizando módulos http y fs.  
-* La parte Front-end se realizará con páginas estaticas, HTML y css.  
+En esta practica el objetivo es programar una aplicación Web de chat, utilizando websockets a traves de la biblioteca Socket.io
 
-La finalidad de esta practica es familiarizarnos con Node.js , debido a que la utilización de html y css ya fue visto el año pasado en la asignatura de CSAI.
-
-## Documentación técnica:
-La práctica 1 se encuentra almacenada dentro de mi repositorio de 2020-2021-LTAW-Practicas, en la carpeta practica 1, dejo un enlace por aquí.
-[Repositorio-P1](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/tree/main/P1)  
-Este es mi repositorio: ![Repo](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/repositorioP1.JPG?raw=true)  
-Nos lo podemos descargar y una vez lo tenemos descargado podemos prescindir de las 4 primeras carpetas (Imagenes-Wiki, S02, S03 y imágenes). En la carpeta imágenes se encuentran todas las imágenes o gifs necesarios para la practica 1, pero las páginas de la tienda accede a estas imagenes con el enlace correspondiente de github. El resto de archivos (HTML, css y js) son todos necesarios para el correcto funcionamiento de la tienda.
-
+## Documentación técnica:  
+La practica 3 se encuentra almacena en el [repositorio 3](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/tree/main/P3), en este repositorio veremos 3 carpetas y un archivos, nos quedaremos solo con la carpeta "public" y el archivo server.js.  
 ### Front-end
+Dentro de la carpeta public se encuentra la parte que se centra sobre todo en el Front-end(hoja de estilo, html, js del cliente y el sonido que tiene el chat al recibir cualquier notificación), tiene un diseño simple, pero practico, (La estética de esta pagina se irá mejorando).  
+* Client.js:  
+Se encarga del correcto funcionamiento del cliente con el navegador y intercambia información con el servidor.
+ 
 
-Front-end se encarga del diseño de nuestro software. Este diseño esta formado por varios documentos html, varias hojas de estilo css y un archivo js el cual lo implemente para hacer pruebas con la tienda(la única función que tiene es inventarse el stock de cada producto).  
-El diseño se podría dividir en 3 partes
-* homepage: es la pagina principal, desde esta pagina podemos acceder a cualquier página de nuestros 6 productos(naves), dispone de su hoja de estilos propio (estilos.css).
-* Productpage: tenemos 6 productos, luego también tenemos 6 archivos html por cada producto, estas páginas disponen tambien de su propia hoja de estil (estiloProductpage.css) aunque también utilica la hoja de estilos de nuestra homepage(estilo.css).
-* Errror: en esta parte se encuentran las paginas de error que tiene nuestra tienda, he puesto 2, una que es el error 404 que sale cuando sucede cualquier error, por ejemplo a l ahora de escribir la dirección y el otro error que he puesto es el 501, este error indica que algo no está implementado y he hecho que salte cuando intentamos acceder a alguna opción de nuestra tienda la cual aún no hemos desarrollado.
+La parte del servidor, back-end, esta formada principalmente por server.js.
+Primero vamos a hablar un poco sobre la parte del server y explicar su función.  
+
+Para la realización de esta practica hemos utilizado como plantilla el ejemplo 9 dado en la sesión 9 de clase y modificado de tal forma que logremos tener un chat que cumpla una serie de requisitos.
+1. Primero hemos importado los módulos que vamos a utilizar( _socket.io, http, express y colors_) y indicado en el que va a escuchar el server(9000 pero se podría cambiar).  
+2. Con express creamos una aplicación web ´´´const app = express();´´´  
+3. Creamos un servidor asociado a la app de express creada en al paso anterior.  
+4. creamos el servidor de websockets, asociado al servidor htttp.
+5. Definimos el punto de entrada de la aplicación web, el punto de entrada será chat.html.  
+``` javascript
+//-------- PUNTOS DE ENTRADA DE LA APLICACION WEB
+//-- Definir el punto de entrada principal de mi aplicación web
+app.get('/', (req, res) => {
+  path = __dirname +"/public/chat.html";
+  res.sendFile(path);
+});
+
+//-- Esto es necesario para que el servidor le envíe al cliente la
+//-- biblioteca socket.io para el cliente
+app.use('/', express.static(__dirname +'/'));
+
+//-- El directorio publico contiene ficheros estáticos
+app.use(express.static('public'));
+```  
+6. Ahora pasamos con la gestión de sockets io, para explicar esta parte primero adjunto codigo y posteriormente lo comento.  
+``` javascript
+//------------------- GESTION SOCKETS IO
+//-- Evento: Nueva conexion recibida
+io.on('connect', (socket) => {
+  contador += 1;
+  socket.send("Bienvenido a este magnifico chat");
+  console.log('** NUEVA CONEXIÓN **'.yellow);
+  io.send("Se ha metido un nuevo usuario");
+  //-- Evento de desconexión
+  socket.on('disconnect', function(){
+    contador -= 1;
+    console.log('** CONEXIÓN TERMINADA **'.yellow);
+  });  
+
+  //-- Mensaje recibido: Reenviarlo a todos los clientes conectados
+  socket.on("message", (msg,)=> {
+    const myset = new Set();
+    const mensajedividido = msg.split(" ");
+    const nick = msg.split(":")[0];
+    const contenido = mensajedividido[1];
+    
+    if (todo.includes(nick)){
+      console.log("aqui",todo)
+    }else{
+      todo += "&nbsp&nbsp&nbsp" + nick + "<br>"
+    }
+
+
+    console.log("Mensaje Recibido!: " + msg.blue);
+    if(contenido.charAt(0)=="/"){
+      if(contenido == "/help"){
+        socket.send("Comandos soportados:<br>" + "<u><n>/help:Comando utilizado<n/></u><br>" +
+                    "<u><n>/list:Numero de usuarios conectados<n/></u><br>" + "<u><n>/hello:EL server te saluda<n/></u><br>" +
+                    "<u><n>/date:Fecha y hora<n/></u><br>" + "<u><n>/usuario:Usuarios que han participado en la sesión<n/></u><br>")
+        console.log("estamos en help", msg);
+      }else if(contenido == "/list"){
+        console.log("estamos en list",  todo);
+        socket.send("Numero de usuarios conectados: " + contador);
+      }else if(contenido == "/hello"){
+        console.log("estamos en hello", msg);
+        socket.send("Hola");
+      }else if(contenido == "/date"){
+        socket.send(Date());
+        console.log("/date", Date());
+      }else if(contenido == "/usuarios"){
+        console.log("/date", Date());
+        socket.send("Usuarios que han participado en esta sesión:" + todo);
+
+      }else{
+        socket.send(msg);
+      }
+    }else{
+      io.send(msg);
+    }
+
+    //-- Reenviarlo a todos los clientes conectados
+    
+  });
+});
+```  
+Este es el evento: nueva conexión encendidad, cada vez que se conecta un cliente estaremos aqui, al igual que para el envio de mensajes entre clientes o las solicitudes de comandos (/help, /list, /hello, /data), aquí incrementa nuestra variable contador (definida en el inicio del programa) la cual lleva la cuenta de los usuarios conectados(en el caso de desconexión mas también varia).  
+Lo mas importante es el funcionamiento de ```io.send() ```  que reenvía a todos los clientes conectados y  ```socket.send()``` solo envía el mensaje al cliente que realizo la acción (con esto realizamos alguna de las especificaciones de la practica).  
+Dentro de de este evento tenemos otro evento que se encargar de reenviar a todos los clientes el mensaje recibido, en este apartado he querido añadir un "if" para retener en un array  la información de los participantes de la sesión del chat, también, en este apartado detecta si el cliente ha querido enviar un mensaje o un comando y se encarga de generar una respuesta dependiendo de la solicitud.  
+
+7. Por ultimo lanzamos el servidor.  
+
+
+
+ 
+
+
+
+
 
 ### Servidor Web
 
-También conocida como back-end esta formado un único archivo, tienda.js, corresponde con el archivo webserver.js de la foto del repositorio el cual ya he cambiado de nombre y este js se encarga de procesar la entrada desde front-end.
 
-1. Lo primero que se hace es requerir los modulkos necesarios, en este caso http,fs y url, tambien he declarado una variable para el módulo path y poder sacar de una forma más fácil las extensión.
-Posteriormente definimos nuestro puerto (el puerto es 9000 porque es una de las especificaciones del enunciado).  
-```javascript
-//--  Accedemos a todos los elementos del módulo http.
-const http = require('http');
-//-- utilizamos el módulo fs
-const fs = require('fs');
-//-- Utilizamos el modulo url
-const url = require('url');
-//-- Importamos el modulo path con el objetivo de usar la funcion 
-var path = require('path');
-//-- El servidor debe escuchar en el puerto 9000(especificación de 
-//-- la practica).
-const PUERTO = 9000;
-```  
-2. con ```const server = http.createServer(function(req, res)``` se crea el servidor con una función de retrollamada.  
-Luego analizamos el recurso y construimos el objeto url, con la url de la solicitud, si url.pathname = "/" hacemos que le devuelva homepage para que pueda comenzar la experiencia del usuario, sino le llevara al archivo solicitado o en el caso de que no exista a errorpage, para manejar esto declaramos file , la cual irá cambiando segun nuestra navegación.  
-3. Otro punto importante del back end es la obtención de la extensión para almacenarla y que content-tipe funcione de forma correcta con los distintos archivos:  
-
-```javascript
-    const contentTypesExtensions = {
-        ".html":       "text/html",
-        ""     :       "text/html",//-- asigno el valor "" para areglar el error cuando el
-                                   //-- usuario busca algo sin extensión que no existe la
-                                   //-- pagina tiene que ser la de error que estará en html
-        ".css" :        "text/css",
-        ".js"  : "text/javascript",
-        ".ico" :     "image/x-icon"
-    };
-    var extension = path.extname(file);
-    var contentType = "";
-    console.log("Extensión:", extension);
-
-    //-- Este if nos permite que el servidor no pete cuando el usuario escribe mal la extensión.
-    if (extension in  contentTypesExtensions){
-        contentType = contentTypesExtensions[path.extname(file)]
-    }else{
-        console.log("La extension-> "+ extension + "  NO es valida");
-        contentType = contentTypesExtensions[path.extname("errornotfound.html")];
-    }
-    console.log("contentType",contentType)
-    console.log("filee",file)
-```  
-
-Básicamente lo que hago es extraer la extensión del archivo mediante path.extname(file) y dependiendo de la extensión con nuestra constante contentTypesExtensions lo pasamos y le atribuimos su content-type, luego hemos hecho un if para intentar manejar los posibles errores que pueden suceder al intentar navegar el usuario por la tienda. 
-   
-4. Con el modulo fs, usando readFile y una fucnión de retrollamada controlamos varías cosas: Controlamos si la pagina pedida es ls (mejora recomendada de la práctica) controlamos si el ususario ha querido acceder mediante algún botón de la tienda a una función aun no implementada o tambien podemos controlar si intenta acceder a una página que no se encuentra en los archivos, dependiendo de lo que suceda enviaremos el codigo de error o confirmación con su mensaje correspondiente. 
-
-```javascript  
- fs.readFile(file, function(err, data) {
-        if (file == "ls") { 
-            var numFile ="";
-            fs.readdir("./", function(err, carpeta) {
-                var contenido ="Listado de todos los archivos" + "\n" + "<br>" + "\n";
-                
-                res.statusCode = code;
-                res.statusMessage = code_msg;
-                res.setHeader('Content-Type', contentType);
-                if (err){
-                    console.log("Error!!" + err.message);
-                }
-                numFile = carpeta.length
-                for(i = 0; i< numFile; i++){
-                    contenido = contenido += ("&nbsp&nbsp&nbsp&nbsp Archivo"+ (i+1) + 
-                                              ": " + carpeta[i] + "\n" + "<br>" + "\n");
-                }
-                res.write(contenido)
-                fs.writeFileSync("ls.html", contenido);
-                //-- Creamos un archivo html llamado "ls,html" que contiene el listado.
-                console.log("Estamos aquí")
-                res.end()
-
-            });
-        }else if (err){
-            code = 404;
-            code_msg = "Not Found";
-            data =fs.readFileSync("errornotfound.html");
-            console.log("Error!!" + err.message);
-            res.statusCode = code;
-            res.statusMessage = code_msg;
-
-            res.setHeader('Content-Type', contentType);
-            //-- vale igual-res.writeHead(404,{'Content-Type': contentType})
-            res.write(data);
-            res.end();
-        } else if (file == "errorpage.html"){
-            //-- errorpage.html esta asignado para que salte al dar algo no implementado.
-            //-- De esta forma diferencio algunos errores.
-            code = 501; //-- Codigo de error que indica que no está implementado.
-            code_msg = "Not Implemented";
-            console.log("Esto no esta implementado aun")
-            res.statusCode = code;
-            res.statusMessage = code_msg;
-            res.setHeader('Content-Type', contentType);
-            //-- vale igual-res.writeHead(501,{'Content-Type': contentType})
-            res.write(data);
-            res.end();
-        }else {
-            console.log("Lectura completada...\n")
-            console.log("Contenido del fichero:")
-            console.log("Archivo",file,"")
-            //-- console.log(data.toString());
-            res.statusCode = code;
-            res.statusMessage = code_msg;
-            res.setHeader('Content-Type', contentType);
-            //-- vale igual-res.writeHead(200,{'Content-Type': contentType})
-            res.write(data);
-            res.end();
-        }
-    });
-```
-
-5. También en el código que se ha dado arriba nos devuelve los recursoso solicitados y podemos ver la funcionalidad de content-type y con res.write escribiendo.
-
-6. Para ir finalizando activamos el servidor para que escuche en el puerto, en este caso el puerto es 9000 y mediante la consola le facilito al usuario el acceso a la pagina web mediante un link.
-```javascript
-console.log("Lectura asíncrona de un fichero");
-server.listen(PUERTO);
-console.log("Static file server running at\n  => http://localhost:" 
-            + PUERTO + "/\nCTRL + C to shutdown");
-```
 
 
 ## Manual de usuario  

@@ -159,12 +159,12 @@ console.log("Static file server running at\n  => http://localhost:"
 
 
 ## Manual de usuario  
+No sabia sobre que realizar la tienda y inspirado por una colección se me ocurrió la idea de hacer una tienda de naves, con temática Star Wars. Se recomienda que se haga en firefox  
+1. Lo primero de todos es abrir una terminal y acceder al lugar donde tenemos los archivos de la tienda (mediante la utilización del comando "cd" nos podemos mover por la terminal),despues ejecutamos el comando.
+    * node tienda.js  
+y en la terminal se nos facilitara el enlace (http://localhost:9000/)  
+![captura terminal](https://github.com/EnriqueEstebaranz/2020-2021-LTAW-Practicas/blob/main/P1/Imagenes-Wiki/terminal-p1.JPG?raw=true)  
 
-
-
-
-
-## Autores  
 * [Enrique Estebaranz Redondo](https://github.com/EnriqueEstebaranz)
 
 ## Licencia  
